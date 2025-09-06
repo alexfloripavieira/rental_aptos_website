@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Contrato Criado</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #2ecc71;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #2ecc71;
+            margin: 0;
+        }
+        .success-badge {
+            background-color: #2ecc71;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        .content {
+            color: #34495e;
+        }
+        .contract-details {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #2ecc71;
+            margin: 20px 0;
+        }
+        .contract-details table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .contract-details td {
+            padding: 8px 0;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        .contract-details td:first-child {
+            font-weight: bold;
+            width: 40%;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{ company_name }}</h1>
+            <div class="success-badge">Novo Contrato</div>
+        </div>
+        
+        <div class="content">
+            <p>Olá, <strong>{{ user_name }}</strong>!</p>
+            
+            <p>Informamos que um novo contrato foi criado no sistema.</p>
+            
+            <div class="contract-details">
+                <h3>Detalhes do Contrato:</h3>
+                <table>
+                    <tr>
+                        <td>Número:</td>
+                        <td>{{ contract_data.numero or 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                        <td>Propriedade:</td>
+                        <td>{{ contract_data.propriedade or 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                        <td>Inquilino:</td>
+                        <td>{{ contract_data.inquilino or 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                        <td>Valor Mensal:</td>
+                        <td>R$ {{ contract_data.valor_mensal or '0,00' }}</td>
+                    </tr>
+                    <tr>
+                        <td>Data de Início:</td>
+                        <td>{{ contract_data.data_inicio or 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                        <td>Data de Fim:</td>
+                        <td>{{ contract_data.data_fim or 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                        <td>Status:</td>
+                        <td>{{ contract_data.status or 'Ativo' }}</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <p>O contrato está agora disponível no sistema para gerenciamento e acompanhamento.</p>
+            
+            <p>Próximos passos:</p>
+            <ul>
+                <li>Revisar os termos do contrato</li>
+                <li>Confirmar dados do inquilino</li>
+                <li>Configurar lembretes de vencimento</li>
+                <li>Preparar documentação necessária</li>
+            </ul>
+            
+            <p>Se você tiver dúvidas sobre este contrato, entre em contato conosco:</p>
+            <p>Email: <a href="mailto:{{ support_email }}">{{ support_email }}</a></p>
+        </div>
+        
+        <div class="footer">
+            <p>© {{ current_year }} {{ company_name }}. Todos os direitos reservados.</p>
+            <p>Este é um email automático, não responda a esta mensagem.</p>
+        </div>
+    </div>
+</body>
+</html>

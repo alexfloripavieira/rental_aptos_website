@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrato Vencido</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #e67e22;
+            margin: 0;
+        }
+        .expired-badge {
+            background-color: #e67e22;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        .content {
+            color: #34495e;
+        }
+        .contract-details {
+            background-color: #fef5e7;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #e67e22;
+            margin: 20px 0;
+        }
+        .urgent-actions {
+            background-color: #d35400;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .actions {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{ company_name }}</h1>
+            <div class="expired-badge">Contrato Vencido</div>
+        </div>
+        
+        <div class="content">
+            <p>Olá, <strong>{{ user_name }}</strong>!</p>
+            
+            <p>Informamos que um contrato venceu e requer atenção imediata.</p>
+            
+            <div class="urgent-actions">
+                <strong>🚨 AÇÃO URGENTE NECESSÁRIA</strong><br>
+                Tome providências imediatamente para evitar problemas legais
+            </div>
+            
+            <div class="contract-details">
+                <h3>Detalhes do Contrato Vencido:</h3>
+                <p><strong>Número:</strong> {{ contract_data.numero or 'N/A' }}</p>
+                <p><strong>Propriedade:</strong> {{ contract_data.propriedade or 'N/A' }}</p>
+                <p><strong>Inquilino:</strong> {{ contract_data.inquilino or 'N/A' }}</p>
+                <p><strong>Valor Mensal:</strong> R$ {{ contract_data.valor_mensal or '0,00' }}</p>
+                <p><strong>Data de Vencimento:</strong> {{ contract_data.data_fim or 'N/A' }}</p>
+                <p><strong>Dias em Atraso:</strong> {{ contract_data.dias_atraso or 'N/A' }}</p>
+                <p><strong>Status:</strong> Vencido</p>
+            </div>
+            
+            <div class="actions">
+                <h3>Ações Imediatas Necessárias:</h3>
+                <ul>
+                    <li><strong>PRIORIDADE 1:</strong> Contatar o inquilino imediatamente</li>
+                    <li><strong>PRIORIDADE 2:</strong> Definir se haverá renovação ou rescisão</li>
+                    <li><strong>PRIORIDADE 3:</strong> Consultar assessoria jurídica se necessário</li>
+                    <li><strong>Documentar</strong> todas as comunicações</li>
+                    <li><strong>Atualizar status</strong> no sistema</li>
+                    <li><strong>Preparar acordos</strong> de renovação ou rescisão</li>
+                </ul>
+            </div>
+            
+            <p><strong>Importante:</strong> Contratos vencidos podem gerar problemas legais e financeiros. É fundamental tomar providências com urgência.</p>
+            
+            <p>Para assistência legal ou operacional, entre em contato imediatamente:</p>
+            <p>Email: <a href="mailto:{{ support_email }}">{{ support_email }}</a></p>
+        </div>
+        
+        <div class="footer">
+            <p>© {{ current_year }} {{ company_name }}. Todos os direitos reservados.</p>
+            <p>Este é um email automático, não responda a esta mensagem.</p>
+        </div>
+    </div>
+</body>
+</html>

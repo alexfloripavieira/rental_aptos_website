@@ -1,0 +1,35 @@
+{{ company_name }} - Conta Temporariamente Bloqueada
+================================================
+
+Olá, {{ user_name }}!
+
+Sua conta no {{ company_name }} foi temporariamente bloqueada por segurança.
+
+DETALHES DO BLOQUEIO:
+Email da conta: {{ user_email }}
+Tentativas falhadas: {{ failed_attempts }}
+Desbloqueio automático: {{ unlock_time }}
+
+POR QUE SUA CONTA FOI BLOQUEADA?
+Detectamos múltiplas tentativas de login com senha incorreta. Como medida de segurança, bloqueamos temporariamente o acesso à sua conta.
+
+Sua conta será desbloqueada automaticamente em {{ unlock_time }}.
+
+DICAS DE SEGURANÇA:
+- Certifique-se de usar a senha correta
+- Verifique se o Caps Lock não está ativado  
+- Se esqueceu sua senha, use a opção "Esqueci minha senha"
+- Nunca compartilhe suas credenciais de acesso
+- Use uma senha forte e única
+
+Se você não tentou acessar sua conta recentemente, isso pode indicar uma tentativa de acesso não autorizado. Nesse caso, recomendamos:
+- Alterar sua senha assim que possível
+- Verificar outros dispositivos conectados
+- Entrar em contato com nosso suporte
+
+Se você tiver dúvidas ou precisar de ajuda, entre em contato conosco:
+Email: {{ support_email }}
+
+---
+© {{ current_year }} {{ company_name }}. Todos os direitos reservados.
+Este é um email automático, não responda a esta mensagem.

@@ -1,0 +1,33 @@
+{{ company_name }} - Bem-vindo!
+==============================
+
+Olá, {{ user_name }}!
+
+É com grande prazer que damos as boas-vindas ao {{ company_name }}!
+
+Sua conta foi criada com sucesso e agora você tem acesso completo ao nosso sistema de locação.
+
+SUAS INFORMAÇÕES DE ACESSO:
+Email: {{ user_email }}
+{% if temporary_password %}
+Senha temporária: {{ temporary_password }}
+Recomendamos alterar sua senha no primeiro acesso
+{% endif %}
+
+Acesse o sistema em: {{ login_url }}
+
+O QUE VOCÊ PODE FAZER AGORA:
+- Gerenciar contratos de locação
+- Acompanhar propriedades disponíveis  
+- Visualizar relatórios financeiros
+- Receber notificações automáticas
+- Personalizar suas configurações
+
+Se você tiver alguma dúvida ou precisar de ajuda, nossa equipe de suporte está sempre disponível:
+Email: {{ support_email }}
+
+Obrigado por escolher o {{ company_name }}!
+
+---
+© {{ current_year }} {{ company_name }}. Todos os direitos reservados.
+Este é um email automático, não responda a esta mensagem.

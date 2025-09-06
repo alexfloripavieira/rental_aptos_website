@@ -1,0 +1,30 @@
+{{ company_name }} - Novo Contrato Criado
+=====================================
+
+Olá, {{ user_name }}!
+
+Informamos que um novo contrato foi criado no sistema.
+
+DETALHES DO CONTRATO:
+Número: {{ contract_data.numero or 'N/A' }}
+Propriedade: {{ contract_data.propriedade or 'N/A' }}
+Inquilino: {{ contract_data.inquilino or 'N/A' }}
+Valor Mensal: R$ {{ contract_data.valor_mensal or '0,00' }}
+Data de Início: {{ contract_data.data_inicio or 'N/A' }}
+Data de Fim: {{ contract_data.data_fim or 'N/A' }}
+Status: {{ contract_data.status or 'Ativo' }}
+
+O contrato está agora disponível no sistema para gerenciamento e acompanhamento.
+
+PRÓXIMOS PASSOS:
+- Revisar os termos do contrato
+- Confirmar dados do inquilino
+- Configurar lembretes de vencimento
+- Preparar documentação necessária
+
+Se você tiver dúvidas sobre este contrato, entre em contato conosco:
+Email: {{ support_email }}
+
+---
+© {{ current_year }} {{ company_name }}. Todos os direitos reservados.
+Este é um email automático, não responda a esta mensagem.

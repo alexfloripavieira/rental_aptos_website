@@ -1,0 +1,79 @@
+{
+  "mcpServers": {
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ]
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ]
+    },
+    "zen": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "for p in $(which uvx 2>/dev/null) $HOME/.local/bin/uvx /opt/homebrew/bin/uvx /usr/local/bin/uvx uvx; do [ -x \"$p\" ] && exec \"$p\" --from git+https://github.com/BeehiveInnovations/zen-mcp-server.git zen-mcp-server; done; echo 'uvx not found' >&2; exit 1"
+      ],
+      "env": {
+        "PATH": "/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin:~/.local/bin",
+        "OPENAI_API_KEY": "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"
+      }
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": [
+        "shadcn@latest",
+        "mcp"
+      ]
+    },
+    "mcp-atlassian": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "CONFLUENCE_URL",
+        "-e",
+        "CONFLUENCE_USERNAME",
+        "-e",
+        "CONFLUENCE_API_TOKEN",
+        "-e",
+        "JIRA_URL",
+        "-e",
+        "JIRA_USERNAME",
+        "-e",
+        "JIRA_API_TOKEN",
+        "ghcr.io/sooperset/mcp-atlassian:latest"
+      ],
+      "env": {
+        "CONFLUENCE_URL": "https://infoglobo.atlassian.net/wiki",
+        "CONFLUENCE_USERNAME": "alexsander.vieira.itlean@edglobo.com.br",
+        "CONFLUENCE_API_TOKEN": "ATATT3xFfGF0f8zWucMcX82CYoGQUbuJyldCsKEKSaWx1aVpn04M4VFVxV-1AjHPJ9cNtIdM0lzhiImkxsV7pxyXvfdQDEqQyymzcurva0z_PDCr7leHEqWk26M48f0aqGBYJnxu396jkIn7dtEJ91YPTPc0_hxXIAFvtNHRoagBRhcut3YUAHw=5D892E61",
+        "JIRA_URL": "https://infoglobo.atlassian.net",
+        "JIRA_USERNAME": "alexsander.vieira.itlean@edglobo.com.br",
+        "JIRA_API_TOKEN": "ATATT3xFfGF0f8zWucMcX82CYoGQUbuJyldCsKEKSaWx1aVpn04M4VFVxV-1AjHPJ9cNtIdM0lzhiImkxsV7pxyXvfdQDEqQyymzcurva0z_PDCr7leHEqWk26M48f0aqGBYJnxu396jkIn7dtEJ91YPTPc0_hxXIAFvtNHRoagBRhcut3YUAHw=5D892E61"
+      }
+    },
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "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"
+      }
+    }
+  }
+}

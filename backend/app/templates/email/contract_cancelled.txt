@@ -1,0 +1,30 @@
+{{ company_name }} - Contrato Cancelado
+===================================
+
+Olá, {{ user_name }}!
+
+Informamos que um contrato foi cancelado no sistema.
+
+DETALHES DO CANCELAMENTO:
+Número do Contrato: {{ contract_data.numero or 'N/A' }}
+Propriedade: {{ contract_data.propriedade or 'N/A' }}
+Inquilino: {{ contract_data.inquilino or 'N/A' }}
+Data de Cancelamento: {{ contract_data.data_cancelamento or 'N/A' }}
+Motivo: {{ contract_data.motivo_cancelamento or 'Não informado' }}
+Status: Cancelado
+
+PRÓXIMAS PROVIDÊNCIAS:
+- Vistoria da propriedade para avaliação do estado
+- Acerto financeiro com o inquilino
+- Preparar a propriedade para nova locação
+- Atualizar anúncios e estratégias de marketing
+- Revisar contratos futuros baseado na experiência
+
+O cancelamento já foi processado no sistema e todas as partes interessadas foram notificadas.
+
+Para mais informações sobre este cancelamento, entre em contato conosco:
+Email: {{ support_email }}
+
+---
+© {{ current_year }} {{ company_name }}. Todos os direitos reservados.
+Este é um email automático, não responda a esta mensagem.

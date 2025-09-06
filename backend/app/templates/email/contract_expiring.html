@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrato Próximo ao Vencimento</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #f39c12;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #f39c12;
+            margin: 0;
+        }
+        .warning-badge {
+            background-color: #f39c12;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        .content {
+            color: #34495e;
+        }
+        .contract-details {
+            background-color: #fef9e7;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #f39c12;
+            margin: 20px 0;
+        }
+        .urgent-notice {
+            background-color: #e67e22;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .actions {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{ company_name }}</h1>
+            <div class="warning-badge">Contrato Vencendo</div>
+        </div>
+        
+        <div class="content">
+            <p>Olá, <strong>{{ user_name }}</strong>!</p>
+            
+            <p>Este é um lembrete importante: um contrato está próximo ao vencimento.</p>
+            
+            <div class="urgent-notice">
+                <strong>⚠️ ATENÇÃO NECESSÁRIA</strong><br>
+                Tome as providências necessárias antes do vencimento
+            </div>
+            
+            <div class="contract-details">
+                <h3>Detalhes do Contrato:</h3>
+                <p><strong>Número:</strong> {{ contract_data.numero or 'N/A' }}</p>
+                <p><strong>Propriedade:</strong> {{ contract_data.propriedade or 'N/A' }}</p>
+                <p><strong>Inquilino:</strong> {{ contract_data.inquilino or 'N/A' }}</p>
+                <p><strong>Valor Mensal:</strong> R$ {{ contract_data.valor_mensal or '0,00' }}</p>
+                <p><strong>Data de Vencimento:</strong> {{ contract_data.data_fim or 'N/A' }}</p>
+                <p><strong>Dias Restantes:</strong> {{ contract_data.dias_restantes or 'N/A' }}</p>
+            </div>
+            
+            <div class="actions">
+                <h3>Ações Recomendadas:</h3>
+                <ul>
+                    <li><strong>Contatar o inquilino</strong> para negociar renovação</li>
+                    <li><strong>Avaliar condições de mercado</strong> para reajuste de valor</li>
+                    <li><strong>Preparar novo contrato</strong> se houver renovação</li>
+                    <li><strong>Planejar vistoria</strong> da propriedade</li>
+                    <li><strong>Verificar documentação</strong> em dia</li>
+                    <li><strong>Definir estratégia</strong> caso não haja renovação</li>
+                </ul>
+            </div>
+            
+            <p>É importante tomar providências com antecedência para evitar vacância da propriedade ou problemas contratuais.</p>
+            
+            <p>Para mais informações ou assistência, entre em contato conosco:</p>
+            <p>Email: <a href="mailto:{{ support_email }}">{{ support_email }}</a></p>
+        </div>
+        
+        <div class="footer">
+            <p>© {{ current_year }} {{ company_name }}. Todos os direitos reservados.</p>
+            <p>Este é um email automático, não responda a esta mensagem.</p>
+        </div>
+    </div>
+</body>
+</html>

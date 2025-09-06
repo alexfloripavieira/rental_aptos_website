@@ -1,0 +1,35 @@
+{{ company_name }} - Contrato Vencido
+==================================
+
+Olá, {{ user_name }}!
+
+Informamos que um contrato venceu e requer atenção imediata.
+
+🚨 AÇÃO URGENTE NECESSÁRIA
+Tome providências imediatamente para evitar problemas legais
+
+DETALHES DO CONTRATO VENCIDO:
+Número: {{ contract_data.numero or 'N/A' }}
+Propriedade: {{ contract_data.propriedade or 'N/A' }}
+Inquilino: {{ contract_data.inquilino or 'N/A' }}
+Valor Mensal: R$ {{ contract_data.valor_mensal or '0,00' }}
+Data de Vencimento: {{ contract_data.data_fim or 'N/A' }}
+Dias em Atraso: {{ contract_data.dias_atraso or 'N/A' }}
+Status: Vencido
+
+AÇÕES IMEDIATAS NECESSÁRIAS:
+- PRIORIDADE 1: Contatar o inquilino imediatamente
+- PRIORIDADE 2: Definir se haverá renovação ou rescisão
+- PRIORIDADE 3: Consultar assessoria jurídica se necessário
+- Documentar todas as comunicações
+- Atualizar status no sistema
+- Preparar acordos de renovação ou rescisão
+
+IMPORTANTE: Contratos vencidos podem gerar problemas legais e financeiros. É fundamental tomar providências com urgência.
+
+Para assistência legal ou operacional, entre em contato imediatamente:
+Email: {{ support_email }}
+
+---
+© {{ current_year }} {{ company_name }}. Todos os direitos reservados.
+Este é um email automático, não responda a esta mensagem.

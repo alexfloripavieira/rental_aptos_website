@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrato Cancelado</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #e74c3c;
+            margin: 0;
+        }
+        .cancel-badge {
+            background-color: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        .content {
+            color: #34495e;
+        }
+        .contract-details {
+            background-color: #fdeaea;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #e74c3c;
+            margin: 20px 0;
+        }
+        .actions {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{ company_name }}</h1>
+            <div class="cancel-badge">Contrato Cancelado</div>
+        </div>
+        
+        <div class="content">
+            <p>Olá, <strong>{{ user_name }}</strong>!</p>
+            
+            <p>Informamos que um contrato foi cancelado no sistema.</p>
+            
+            <div class="contract-details">
+                <h3>Detalhes do Cancelamento:</h3>
+                <p><strong>Número do Contrato:</strong> {{ contract_data.numero or 'N/A' }}</p>
+                <p><strong>Propriedade:</strong> {{ contract_data.propriedade or 'N/A' }}</p>
+                <p><strong>Inquilino:</strong> {{ contract_data.inquilino or 'N/A' }}</p>
+                <p><strong>Data de Cancelamento:</strong> {{ contract_data.data_cancelamento or 'N/A' }}</p>
+                <p><strong>Motivo:</strong> {{ contract_data.motivo_cancelamento or 'Não informado' }}</p>
+                <p><strong>Status:</strong> Cancelado</p>
+            </div>
+            
+            <div class="actions">
+                <h3>Próximas Providências:</h3>
+                <ul>
+                    <li><strong>Vistoria da propriedade</strong> para avaliação do estado</li>
+                    <li><strong>Acerto financeiro</strong> com o inquilino</li>
+                    <li><strong>Preparar a propriedade</strong> para nova locação</li>
+                    <li><strong>Atualizar anúncios</strong> e estratégias de marketing</li>
+                    <li><strong>Revisar contratos futuros</strong> baseado na experiência</li>
+                </ul>
+            </div>
+            
+            <p>O cancelamento já foi processado no sistema e todas as partes interessadas foram notificadas.</p>
+            
+            <p>Para mais informações sobre este cancelamento, entre em contato conosco:</p>
+            <p>Email: <a href="mailto:{{ support_email }}">{{ support_email }}</a></p>
+        </div>
+        
+        <div class="footer">
+            <p>© {{ current_year }} {{ company_name }}. Todos os direitos reservados.</p>
+            <p>Este é um email automático, não responda a esta mensagem.</p>
+        </div>
+    </div>
+</body>
+</html>

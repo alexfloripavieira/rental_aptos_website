@@ -1,0 +1,24 @@
+{{ company_name }} - Contrato Renovado
+===================================
+
+Olá, {{ user_name }}!
+
+Ótima notícia! Um contrato foi renovado com sucesso.
+
+DETALHES DA RENOVAÇÃO:
+Número do Contrato: {{ contract_data.numero or 'N/A' }}
+Propriedade: {{ contract_data.propriedade or 'N/A' }}
+Inquilino: {{ contract_data.inquilino or 'N/A' }}
+Novo Valor Mensal: R$ {{ contract_data.valor_mensal or '0,00' }}
+Nova Data de Início: {{ contract_data.data_inicio or 'N/A' }}
+Nova Data de Fim: {{ contract_data.data_fim or 'N/A' }}
+Período: {{ contract_data.periodo or 'N/A' }}
+
+A renovação garante a continuidade da locação e estabilidade financeira.
+
+Se você tiver dúvidas sobre este contrato, entre em contato conosco:
+Email: {{ support_email }}
+
+---
+© {{ current_year }} {{ company_name }}. Todos os direitos reservados.
+Este é um email automático, não responda a esta mensagem.
